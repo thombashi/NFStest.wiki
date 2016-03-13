@@ -284,60 +284,70 @@ Installation
 
 1. Install package using one of the following methods:
 
-::
-
    a. Install the rpm as root:
    
-      # rpm -i NFStest-2.1-1.noarch.rpm
+       .. code:: shell
 
-      All manual pages are available
-      $ man nfstest
+            # rpm -i NFStest-2.1-1.noarch.rpm
 
-      Run tests:
-      $ nfstest_pnfs --help
+            All manual pages are available
+            $ man nfstest
+
+            Run tests:
+            $ nfstest_pnfs --help
 
    b. Untar the tarball:
       Get the latest tarball from http://wiki.linux-nfs.org/wiki/index.php/NFStest
 
-      $ tar -zxvf NFStest-2.1.tar.gz
+      .. code:: shell
+      
+        $ tar -zxvf NFStest-2.1.tar.gz
 
-      The tests can run without installation, just set the python path
-      environment variable:
-      $ cd NFStest-2.1
-      $ export PYTHONPATH=$PWD
-      $ cd test
-      $ ./nfstest_pnfs --help
+        The tests can run without installation, just set the python path
+        environment variable:
+        $ cd NFStest-2.1
+        $ export PYTHONPATH=$PWD
+        $ cd test
+        $ ./nfstest_pnfs --help
 
-      Or install to standard python site-packages and executable directories:
-      $ cd ~/NFStest-2.1
-      $ sudo python setup.py install
+        Or install to standard python site-packages and executable directories:
+        $ cd ~/NFStest-2.1
+        $ sudo python setup.py install
 
-      All manual pages are available
-      $ man nfstest
+        All manual pages are available
+        $ man nfstest
 
-      Run tests:
-      $ nfstest_pnfs --help
+        Run tests:
+        $ nfstest_pnfs --help
 
    c. Clone the git repository:
-      $ cd ~
-      $ git clone git://git.linux-nfs.org/projects/mora/nfstest.git
+      .. code:: shell
+      
+        $ cd ~
+        $ git clone git://git.linux-nfs.org/projects/mora/nfstest.git
 
-      The tests can run without installation, just set the python path
-      environment variable:
-      $ cd nfstest
-      $ export PYTHONPATH=$PWD
-      $ cd test
-      $ ./nfstest_pnfs --help
+        The tests can run without installation, just set the python path
+        environment variable:
+        $ cd nfstest
+        $ export PYTHONPATH=$PWD
+        $ cd test
+        $ ./nfstest_pnfs --help
 
-      Or install to standard python site-packages and executable directories:
-      $ cd ~/nfstest
-      $ sudo python setup.py install
+        Or install to standard python site-packages and executable directories:
+        $ cd ~/nfstest
+        $ sudo python setup.py install
 
       All manual pages are available
-      $ man nfstest
+
+      .. code:: shell
+      
+          $ man nfstest
 
       Run tests:
-      $ nfstest_pnfs --help
+
+      .. code:: shell
+      
+          $ nfstest_pnfs --help
 
 2. Make sure user running the tests can run commands using ``sudo`` without
    the need for a password.
@@ -349,61 +359,61 @@ Installation
 4. Create the mount point specified by the ``--mtpoint`` (default: /mnt/t) option
    on all the clients.
    
-::
+   .. code:: shell
 
-   $ sudo mkdir /mnt/t
-   $ sudo chmod 777 /mnt/t
+        $ sudo mkdir /mnt/t
+        $ sudo chmod 777 /mnt/t
 
 
 Run the tests
 =============
 
-::
+.. code:: shell
 
-   The only required option is --server
-   $ nfstest_pnfs --server 192.168.0.11
+    The only required option is --server
+    $ nfstest_pnfs --server 192.168.0.11
 
-   Required options are --server and --client
-   $ nfstest_cache --server 192.168.0.11 --client 192.168.0.20
+    Required options are --server and --client
+    $ nfstest_cache --server 192.168.0.11 --client 192.168.0.20
 
-   Testing with different values of --acmin and --acmax (this takes a long time)
-   $ nfstest_cache --server 192.168.0.11 --client 192.168.0.20 --acmin 10,20 --acmax 20,30,60,80
+    Testing with different values of --acmin and --acmax (this takes a long time)
+    $ nfstest_cache --server 192.168.0.11 --client 192.168.0.20 --acmin 10,20 --acmax 20,30,60,80
 
-   The only required option is --server but only the basic delegation tests will
-   be run. In order to run the recall tests the --client option must be used
-   $ nfstest_delegation --server 192.168.0.11 --client 192.168.0.20
+    The only required option is --server but only the basic delegation tests will
+    be run. In order to run the recall tests the --client option must be used
+    $ nfstest_delegation --server 192.168.0.11 --client 192.168.0.20
 
-   The only required option is --server
-   $ nfstest_dio --server 192.168.0.11
+    The only required option is --server
+    $ nfstest_dio --server 192.168.0.11
 
-   The only required option is --server
-   $ nfstest_interop --server 192.168.0.11
+    The only required option is --server
+    $ nfstest_interop --server 192.168.0.11
 
-   The only required option is --server but use the --client option
-   to run the conflicting lock tests
-   $ nfstest_lock --server 192.168.0.11 --client 192.168.0.20
+    The only required option is --server but use the --client option
+    to run the conflicting lock tests
+    $ nfstest_lock --server 192.168.0.11 --client 192.168.0.20
 
-   The only required option is --server
-   $ nfstest_posix --server 192.168.0.11
+    The only required option is --server
+    $ nfstest_posix --server 192.168.0.11
 
-   The only required option is --server
-   $ nfstest_alloc --server 192.168.0.11
+    The only required option is --server
+    $ nfstest_alloc --server 192.168.0.11
 
-   The only required option is --server
-   $ nfstest_sparse --server 192.168.0.11
+    The only required option is --server
+    $ nfstest_sparse --server 192.168.0.11
 
-   The only required option is --datadir (-d)
-   $ nfstest_io -d /mnt/t/data -v all -n 10 -r 3600
+    The only required option is --datadir (-d)
+    $ nfstest_io -d /mnt/t/data -v all -n 10 -r 3600
 
-   Display all the NFS packets in the trace file
-   $ nfstest_pkt /tmp/trace.cap
+    Display all the NFS packets in the trace file
+    $ nfstest_pkt /tmp/trace.cap
 
-   Display all packets for the file name given
-   The only required option is --path (-p)
-   $ nfstest_file -p f00000001 /tmp/trace.cap
+    Display all packets for the file name given
+    The only required option is --path (-p)
+    $ nfstest_file -p f00000001 /tmp/trace.cap
 
-   Search the packet trace for XID inconsistencies
-   $ nfstest_xid /tmp/trace.cap
+    Search the packet trace for XID inconsistencies
+    $ nfstest_xid /tmp/trace.cap
 
 
 Useful options
@@ -428,12 +438,15 @@ Useful options
    Comma separated list of tests to run, if the first character on the list
    is ``^`` then run all the tests except the ones listed.
 
-   Example:
-       Run only the access, chdir, creat and fcntl tests
-       $ nfstest_posix --server 192.168.0.11 --runtest access,chdir,creat,fcntl
+    Example:
+   
+        .. code:: shell
+        
+            Run only the access, chdir, creat and fcntl tests
+            $ nfstest_posix --server 192.168.0.11 --runtest access,chdir,creat,fcntl
 
-       Run all the tests except for open and chmod
-       $ nfstest_posix --server 192.168.0.11 --runtest ^open,chmod
+            Run all the tests except for open and chmod
+            $ nfstest_posix --server 192.168.0.11 --runtest ^open,chmod
 
 --tverbose <group|normal|verbose>
    Verbose level for test messages (default: normal)
@@ -443,17 +456,20 @@ Useful options
    particular test have many sub-tests (>100)
 
    Example:
-       $ nfstest_posix --server 192.168.0.11
-       *** Verify POSIX API access() on NFSv4
-           PASS: access - file access allowed with mode F_OK
-           PASS: access - file access not allowed with mode F_OK for a non-existent file
-           PASS: access - file access allowed with mode R_OK for file with permissions 0777
-           PASS: access - file access allowed with mode W_OK for file with permissions 0777
-           PASS: access - file access allowed with mode X_OK for file with permissions 0777
-           ...
+   
+        .. code:: shell
+        
+            $ nfstest_posix --server 192.168.0.11
+            *** Verify POSIX API access() on NFSv4
+                PASS: access - file access allowed with mode F_OK
+                PASS: access - file access not allowed with mode F_OK for a non-existent file
+                PASS: access - file access allowed with mode R_OK for file with permissions 0777
+                PASS: access - file access allowed with mode W_OK for file with permissions 0777
+                PASS: access - file access allowed with mode X_OK for file with permissions 0777
+                ...
 
-       $ nfstest_posix --server 192.168.0.11 --tverbose group
-           PASS: Verify POSIX API access() on NFSv4 (58 passed, 0 failed)
+            $ nfstest_posix --server 192.168.0.11 --tverbose group
+                PASS: Verify POSIX API access() on NFSv4 (58 passed, 0 failed)
 
 --bugmsgs <filename>
    File containing test messages to mark as bugs if they failed. When at least
