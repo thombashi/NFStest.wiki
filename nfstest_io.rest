@@ -1,4 +1,5 @@
-Usage: nfstest_io -d <datadir> [options]
+.. parsed-literal::
+    Usage: nfstest_io -d <datadir> [options]
 
 I/O tool
 ========
@@ -8,7 +9,7 @@ multiple processes. Each process modifies a single file at a time and the
 file name space is different for each process so there are no collisions
 between two different processes modifying the same file.
 
-Options:
+:Options:
   --version              show program's version number and exit
   -h, --help             show this help message and exit
   -d DATADIR, --datadir=DATADIR
