@@ -1,4 +1,5 @@
-Usage: nfstest_cache --server <server> --client <client> [options]
+.. parsed-literal::
+    Usage: nfstest_cache --server <server> --client <client> [options]
 
 NFS client side caching tests
 =============================
@@ -8,14 +9,18 @@ acregmin, acregmax, acdirmin, acdirmax and actimo.
 
 Valid for any version of NFS.
 
-Examples:
+:Examples:
     Required options are --server and --client
-    $ nfstest_cache --server 192.168.0.11 --client 192.168.0.20
+    
+    .. parsed-literal::
+        $ nfstest_cache --server 192.168.0.11 --client 192.168.0.20
 
     Testing with different values of --acmin and --acmax (this takes a long time)
-    $ nfstest_cache --server 192.168.0.11 --client 192.168.0.20 --acmin 10,20 --acmax 20,30,60,80
+    
+    .. parsed-literal::
+        $ nfstest_cache --server 192.168.0.11 --client 192.168.0.20 --acmin 10,20 --acmax 20,30,60,80
 
-Notes:
+:Notes:
     The user id in the local host and the host specified by --client must
     have access to run commands as root using the 'sudo' command without
     the need for a password.
@@ -23,7 +28,7 @@ Notes:
     The user id must be able to 'ssh' to remote host without the need for
     a password.
 
-Available tests:
+:Available tests:
     acregmin_attr:
         Verify consistency of attribute caching by varying the
         acregmin NFS option.
