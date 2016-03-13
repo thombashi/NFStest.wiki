@@ -26,7 +26,7 @@ between two different processes modifying the same file.
                          'none']
   -e, --exiterr          Exit on first error
 
-  Read and write:
+  :Read and write:
     --read=READ          Read file percentage [default: 40]
     --write=WRITE        Write file percentage [default: 40]
     --rdwr=RDWR          Read/write file percentage [default: 20]
@@ -35,7 +35,7 @@ between two different processes modifying the same file.
     --direct             Use direct I/O
     --rdwronly           Use read and write only, no rename, remove, etc.
 
-  File operations:
+  :File operations:
     --create=CREATE      Create file percentage [default: 5]
     --odgrade=ODGRADE    Open downgrade percentage [default: 10]
     --osync=OSYNC        Open file with O_SYNC [default: 20]
@@ -54,7 +54,7 @@ between two different processes modifying the same file.
     --minfiles=MINFILES  Mininum number of files to create before any file
                          operation is executed [default: 10]
 
-  File size options:
+  :File size options:
     --fsizeavg=FSIZEAVG  File size average [default: 1m]
     --fsizedev=FSIZEDEV  File size standard deviation [default: 256k]
     --rsize=RSIZE        Read block size [default: 64k]
@@ -63,7 +63,7 @@ between two different processes modifying the same file.
     --wsizedev=WSIZEDEV  Write block size standard deviation [default: 8k]
     --sizemult=SIZEMULT  Size multiplier [default: 1]
 
-  Logging options:
+  :Logging options:
     --createlog          Create log file
     --createlogs         Create a log file for each process
     --logdir=LOGDIR      Log directory [default: '/tmp']
