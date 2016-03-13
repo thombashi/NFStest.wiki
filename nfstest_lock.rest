@@ -1,4 +1,5 @@
-Usage: nfstest_lock --server <server> [--client <client>] [options]
+.. parsed-literal::
+    Usage: nfstest_lock --server <server> [--client <client>] [options]
 
 Locking tests
 =============
@@ -15,162 +16,206 @@ and a second process or a remote client trying to lock the same file will
 be denied if a non-blocking lock is issue or will be blocked if a blocking
 lock is issue on the second process or remote client.
 
-Notes:
-    The user id in the local host and the host specified by --client must
-    have access to run commands as root using the 'sudo' command without
+:Notes:
+    The user id in the local host and the host specified by ``--client`` must
+    have access to run commands as root using the ``sudo`` command without
     the need for a password.
 
-    The user id must be able to 'ssh' to remote host without the need for
+    The user id must be able to ``ssh`` to remote host without the need for
     a password.
 
-Available tests:
-    btest01:
+:Available tests:
+    :btest01:
         Basic locking tests
         These tests verify that a lock is granted using various arguments
         to fcntl. These include blocking and non-blocking locks, read or
         write locks, where the file is opened either for reading, writing
         or both. It also checks different ranges including limit conditions.
 
-    noverlap:
+    :noverlap:
         Run all non-overlapping locking tests: nptest01, nptest02, nptest03,
         nptest04, nctest01, nctest02, nctest03, nctest04
 
-    nptest:
+    :nptest:
         Run all non-overlapping locking tests using a second process: nptest01,
         nptest02, nptest03, nptest04
 
-    nptest01:
-        Locking non-overlapping range from a second process where end2 < start1
-        process1:                     |------------------|
-        process2: |--------|
+    :nptest01:
+        Locking non-overlapping range from a second process where ``end2 < start1``
+        
+        .. parsed-literal::
+            process1:                     |------------------|
+            process2: |--------|
 
-    nptest02:
-        Locking non-overlapping range from a second process where end2 == start1 - 1
-        process1:                     |------------------|
-        process2: |------------------|
+    :nptest02:
+        Locking non-overlapping range from a second process where ``end2 == start1 - 1``
+        
+        .. parsed-literal::
+            process1:                     |------------------|
+            process2: |------------------|
 
-    nptest03:
-        Locking non-overlapping range from a second process where start2 > end1
-        process1: |------------------|
-        process2:                               |--------|
+    :nptest03:
+        Locking non-overlapping range from a second process where ``start2 > end1``
+        
+        .. parsed-literal::
+            process1: |------------------|
+            process2:                               |--------|
 
-    nptest04:
-        Locking non-overlapping range from a second process where start2 == end1 + 1
-        process1: |------------------|
-        process2:                     |------------------|
+    :nptest04:
+        Locking non-overlapping range from a second process where ``start2 == end1 + 1``
+        
+        .. parsed-literal::
+            process1: |------------------|
+            process2:                     |------------------|
 
-    nctest:
+    :nctest:
         Run all non-overlapping locking tests using a second client: nctest01,
         nctest02, nctest03, nctest04
 
-    nctest01:
-        Locking non-overlapping range from a second client where end2 < start1
-        client1:                      |------------------|
-        client2:  |--------|
+    :nctest01:
+        Locking non-overlapping range from a second client where ``end2 < start1``
+        
+        .. parsed-literal::
+            client1:                      |------------------|
+            client2:  |--------|
 
-    nctest02:
-        Locking non-overlapping range from a second client where end2 == start1 - 1
-        client1:                      |------------------|
-        client2:  |------------------|
+    :nctest02:
+        Locking non-overlapping range from a second client where ``end2 == start1 - 1``
+        
+        .. parsed-literal::
+            client1:                      |------------------|
+            client2:  |------------------|
 
-    nctest03:
-        Locking non-overlapping range from a second client where start2 > end1
-        client1:  |------------------|
-        client2:                                |--------|
+    :nctest03:
+        Locking non-overlapping range from a second client where ``start2 > end1``
+        
+        .. parsed-literal::
+            client1:  |------------------|
+            client2:                                |--------|
 
-    nctest04:
-        Locking non-overlapping range from a second client where start2 == end1 + 1
-        client1:  |------------------|
-        client2:                      |------------------|
+    :nctest04:
+        Locking non-overlapping range from a second client where ``start2 == end1 + 1``
+        
+        .. parsed-literal::
+            client1:  |------------------|
+            client2:                      |------------------|
 
-    overlap:
+    :overlap:
         Run all overlapping locking tests: optest01, optest02, optest03,
         optest04, optest05, optest06, optest07, optest08, octest01, octest02,
         octest03, octest04, octest05, octest06, octest07, octest08
 
-    optest:
+    :optest:
         Run all overlapping locking tests using a second process: optest01,
         optest02, optest03, optest04, optest05, optest06, optest07, optest08
 
-    optest01:
+    :optest01:
         Locking same range from a second process
-        process1:                     |------------------|
-        process2:                     |------------------|
+        
+        .. parsed-literal::
+            process1:                     |------------------|
+            process2:                     |------------------|
 
-    optest02:
-        Locking overlapping range from a second process where start2 < start1
-        process1:                     |------------------|
-        process2:           |------------------|
+    :optest02:
+        Locking overlapping range from a second process where ``start2 < start1``
+        
+        .. parsed-literal::
+            process1:                     |------------------|
+            process2:           |------------------|
 
-    optest03:
-        Locking overlapping range from a second process where end2 > end1
-        process1:                     |------------------|
-        process2:                               |------------------|
+    :optest03:
+        Locking overlapping range from a second process where ``end2 > end1``
+        
+        .. parsed-literal::
+            process1:                     |------------------|
+            process2:                               |------------------|
 
-    optest04:
+    :optest04:
         Locking overlapping range from a second process where range2 is entirely within range1
-        process1:                     |------------------|
-        process2:                          |--------|
+        
+        .. parsed-literal::
+            process1:                     |------------------|
+            process2:                          |--------|
 
-    optest05:
+    :optest05:
         Locking overlapping range from a second process where range1 is entirely within range2
-        process1:                     |------------------|
-        process2:                |----------------------------|
+        
+        .. parsed-literal::
+            process1:                     |------------------|
+            process2:                |----------------------------|
 
-    optest06:
+    :optest06:
         Locking full file range from a second process
 
-    optest07:
-        Locking overlapping range from a second process where end2 == start1
-        process1:                     |------------------|
-        process2:  |------------------|
+    :optest07:
+        Locking overlapping range from a second process where ``end2 == start1``
+        
+        .. parsed-literal::
+            process1:                     |------------------|
+            process2:  |------------------|
 
-    optest08:
-        Locking overlapping range from a second process where start2 == end1
-        process1:  |------------------|
-        process2:                     |------------------|
+    :optest08:
+        Locking overlapping range from a second process where ``start2 == end1``
+        
+        .. parsed-literal::
+            process1:  |------------------|
+            process2:                     |------------------|
 
-    octest:
+    :octest:
         Run all overlapping locking tests using a second client: octest01,
         octest02, octest03, octest04, octest05, octest06, octest07, octest08
 
-    octest01:
+    :octest01:
         Locking same range from a second client
-        client1:                      |------------------|
-        client2:                      |------------------|
+        
+        .. parsed-literal::
+            client1:                      |------------------|
+            client2:                      |------------------|
 
-    octest02:
-        Locking overlapping range from a second client where start2 < start1
-        client1:                      |------------------|
-        client2:            |------------------|
+    :octest02:
+        Locking overlapping range from a second client where ``start2 < start1``
+        
+        .. parsed-literal::
+            client1:                      |------------------|
+            client2:            |------------------|
 
-    octest03:
-        Locking overlapping range from a second client where end2 > end1
-        client1:                      |------------------|
-        client2:                                |------------------|
+    :octest03:
+        Locking overlapping range from a second client where ``end2 > end1``
+        
+        .. parsed-literal::
+            client1:                      |------------------|
+            client2:                                |------------------|
 
-    octest04:
+    :octest04:
         Locking overlapping range from a second client where range2 is entirely within range1
-        client1:                      |------------------|
-        client2:                           |--------|
+        
+        .. parsed-literal::
+            client1:                      |------------------|
+            client2:                           |--------|
 
-    octest05:
+    :octest05:
         Locking overlapping range from a second client where range1 is entirely within range2
-        client1:                      |------------------|
-        client2:                 |----------------------------|
+        
+        .. parsed-literal::
+            client1:                      |------------------|
+            client2:                 |----------------------------|
 
-    octest06:
+    :octest06:
         Locking full file range from a second client
 
-    octest07:
-        Locking overlapping range from a second client where end2 == start1
-        client1:                      |------------------|
-        client2:   |------------------|
+    :octest07:
+        Locking overlapping range from a second client where ``end2 == start1``
+        
+        .. parsed-literal::
+            client1:                      |------------------|
+            client2:   |------------------|
 
-    octest08:
-        Locking overlapping range from a second client where start2 == end1
-        client1:   |------------------|
-        client2:                      |------------------|
+    :octest08:
+        Locking overlapping range from a second client where ``start2 == end1``
+        
+        .. parsed-literal::
+            client1:   |------------------|
+            client2:                      |------------------|
 
 Options:
   --version              show program's version number and exit
@@ -179,7 +224,7 @@ Options:
                          wide file /etc/nfstest, user wide file $HOME/.nfstest
                          or in the current directory .nfstest file
 
-  NFS specific options:
+  :NFS specific options:
     -s SERVER, --server=SERVER
                          Server name or IP address
     -e EXPORT, --export=EXPORT
@@ -197,7 +242,7 @@ Options:
     --datadir=DATADIR    Data directory where files are created, directory is
                          created on the mount point [default: '']
 
-  Logging options:
+  :Logging options:
     -v VERBOSE, --verbose=VERBOSE
                          Verbose level for debug messages [default: 'none']
     --tverbose=TVERBOSE  Verbose level for test messages [default: '1']
@@ -206,7 +251,7 @@ Options:
     --tag=TAG            Informational tag, it is displayed as an INFO message
                          [default: '']
 
-  Packet trace options:
+  :Packet trace options:
     --createtraces       Create a packet trace for each test
     --tbsize=TBSIZE      Capture buffer size for tcpdump [default: '50000']
     --trcdelay=TRCDELAY  Seconds to delay before stopping packet trace
@@ -223,7 +268,7 @@ Options:
                          packet trace for a specific sub-test. Best if it is
                          used in combination with the --runtest option.
 
-  File options:
+  :File options:
     --nfiles=NFILES      Number of files to create [default: 2]
     --filesize=FILESIZE  File size to use for test files [default: 65536]
     --rsize=RSIZE        Read size to use when reading files [default: 4096]
@@ -232,7 +277,7 @@ Options:
     --offset-delta=OFFSET_DELTA
                          Read/Write offset delta [default: 4096]
 
-  Path options:
+  :Path options:
     --sudo=SUDO          Full path of binary for sudo [default:
                          '/usr/bin/sudo']
     --tcpdump=TCPDUMP    Full path of binary for tcpdump [default: 'tcpdump']
@@ -242,7 +287,7 @@ Options:
                          '/var/log/messages']
     --tmpdir=TMPDIR      Temporary directory [default: '/tmp']
 
-  Debug options:
+  :Debug options:
     --nocleanup          Do not cleanup created files
     --bugmsgs=BUGMSGS    File containing test messages to mark as bugs if they
                          failed
@@ -256,7 +301,7 @@ Options:
     --rpcdebug=RPCDEBUG  Set RPC kernel debug flags and save log messages
                          [default: '']
 
-  Test options:
+  :Test options:
     --runtest=RUNTEST    Comma separated list of tests to run, if list starts
                          with a '^' then all tests are run except the ones
                          listed [default: 'all']
