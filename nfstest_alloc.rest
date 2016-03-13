@@ -102,7 +102,7 @@ non-regular file type.
     :perf01:
         Verify ALLOCATE outperforms initializing the file to all zeros
 
-Options:
+:Options:
   --version              show program's version number and exit
   -h, --help             show this help message and exit
   -f FILE, --file=FILE   File where options are specified besides the system
