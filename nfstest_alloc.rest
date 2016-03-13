@@ -1,4 +1,6 @@
-Usage: nfstest_alloc --server <server> [options]
+.. parsed-literal::
+
+    Usage: nfstest_alloc --server <server> [options]
 
 Space reservation tests
 =======================
@@ -36,65 +38,68 @@ an invalid value for either the offset or the length, trying to allocate
 or deallocate a region on a file opened as read only or the file is a
 non-regular file type.
 
-Examples:
-    The only required option is --server
-    $ nfstest_alloc --server 192.168.0.11
+:Examples:
+    The only required option is ``--server``
+    
+    .. parsed-literal::
+    
+        $ nfstest_alloc --server 192.168.0.11
 
-Notes:
+:Notes:
     The user id in the local host must have access to run commands as root
-    using the 'sudo' command without the need for a password.
+    using the ``sudo`` command without the need for a password.
 
     Tests which require filling up all the disk space on the mounted device
     should have exclusive access to the device.
 
     Valid only for NFS version 4.2 and above.
 
-Available tests:
-    alloc:
+:Available tests:
+    :alloc:
         Run all ALLOCATE tests: alloc01, alloc02, alloc03, alloc04, alloc05,
         alloc06
 
-    alloc01:
+    :alloc01:
         Verify ALLOCATE succeeds on files opened as write only
 
-    alloc02:
+    :alloc02:
         Verify ALLOCATE succeeds on files opened as read and write
 
-    alloc03:
+    :alloc03:
         Verify ALLOCATE fails on files opened as read only
 
-    alloc04:
+    :alloc04:
         Verify ALLOCATE fails with EINVAL for invalid offset or length
 
-    alloc05:
+    :alloc05:
         Verify ALLOCATE fails with ESPIPE when using a named pipe file handle
 
-    alloc06:
+    :alloc06:
         Verify ALLOCATE reserves the disk space
 
-    dealloc:
+    :dealloc:
         Run all DEALLOCATE tests: dealloc01, dealloc02, dealloc03, dealloc04,
         dealloc05, dealloc06
 
-    dealloc01:
+    :dealloc01:
         Verify DEALLOCATE succeeds on files opened as write only
 
-    dealloc02:
+    :dealloc02:
         Verify DEALLOCATE succeeds on files opened as read and write
 
-    dealloc03:
+    :dealloc03:
         Verify DEALLOCATE fails on files opened as read only
 
-    dealloc04:
+    :dealloc04:
         Verify DEALLOCATE fails with EINVAL for invalid offset or length
 
-    dealloc05:
+    :dealloc05:
         Verify DEALLOCATE fails with ESPIPE when using a named pipe file handle
 
-    dealloc06:
+    :dealloc06:
         Verify DEALLOCATE unreserves the disk space
 
-    perf01:
+    :perf01:
         Verify ALLOCATE outperforms initializing the file to all zeros
 
 Options:
