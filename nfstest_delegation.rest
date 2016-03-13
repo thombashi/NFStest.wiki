@@ -1,4 +1,5 @@
-Usage: nfstest_delegation --server <server> [--client <client>] [options]
+.. parsed-literal::
+    Usage: nfstest_delegation --server <server> [--client <client>] [options]
 
 Delegation tests
 ================
@@ -25,20 +26,22 @@ the WRITE delegation. The LOCK should be sent as well right before returning
 a delegation which has been recalled. A delegation should not be granted
 on the second client who cause the delegation recall on the first client.
 
-Examples:
-    The only required option is --server but only the basic delegation tests
-    will be run. Use the --client option to run the recall tests as well
-    $ nfstest_delegation --server 192.168.0.11 --client 192.168.0.20
+:Examples:
+    The only required option is ``--server`` but only the basic delegation tests
+    will be run. Use the ``--client`` option to run the recall tests as well
 
-Notes:
+    .. parsed-literal::
+        $ nfstest_delegation --server 192.168.0.11 --client 192.168.0.20
+
+:Notes:
     The user id in the local host and the host specified by --client must
     have access to run commands as root using the 'sudo' command without
     the need for a password.
 
-    The user id must be able to 'ssh' to remote host without the need for
+    The user id must be able to ``ssh`` to remote host without the need for
     a password.
 
-Available tests:
+:Available tests:
     basic:
         Run all basic delegation tests: read, write, read_stat, write_stat,
         read_lock, write_lock
